@@ -42,7 +42,7 @@ sfw-cards/
 {
   name: "Имя",
   nameEn: "Name",
-  category: "Фэнтези",      // Фэнтези, Современность, Sci-Fi, История, Прочее
+  category: "Anime",        // Anime, Video Game, Manga
   tags: ["тег", "тег"],
   file: "Имя_Profile.json",
   avatar: "https://…"       // необязательно: иначе берётся avatar из карточки
@@ -53,8 +53,9 @@ sfw-cards/
 
 ### Категории
 
-`Все`, `Фэнтези`, `Современность`, `Sci-Fi`, `История`, `Прочее`.
-Фильтр `Все` выбран по умолчанию.
+`All`, `Anime`, `Video Game`, `Manga`. Порядок кнопок: `All`, `Anime`, `Video Game`, `Manga`.
+Категория карточки хранится в поле `category` у объекта в `SFW_CARDS` и равна ровно одному из: `Anime`, `Video Game`, `Manga`.
+Фильтр `All` выбран по умолчанию.
 
 ### Откуда берётся описание
 
