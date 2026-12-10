@@ -129,8 +129,17 @@
 const REPO_BASE = "https://github.com/Roflsockie/sfw-cards/blob/main/cards/";
 const REPO_RAW  = "https://raw.githubusercontent.com/Roflsockie/sfw-cards/main/cards/";
 
-/* Список карточек. Пока пустой. */
-const SFW_CARDS = [];
+/* Список карточек. */
+const SFW_CARDS = [
+  {
+    name: "Руше Лувис",
+    nameEn: "Luce Rubis",
+    category: "Anime",
+    file: "Roushe_Luvis_Profile.json",
+    avatar: "https://thicc-uwu.mywaifulist.moe/waifus/luce-rubis-the-reincarnated-heavy-knight-who-was-exiled-after-a-supposed-big-miss-is-unparalleled-with-his-game-knowledge/8swaIXQmAXVSJCbd6ldTwrn7tgDBintYO4sZ4yMP.jpg?width=300",
+    description: "Весёлая, трудолюбивая и преданная авантюристка класса Пьеро, верная спутница Эльмы (Элимаса). Мастер уклонений, критических ударов кинжалами и притягивания редчайшей добычи."
+  }
+];
 
 const CATEGORIES = ["All", "Anime", "Video Game", "Manga"];
 
@@ -204,7 +213,7 @@ function cardDescription(data){
 /* ---------- данные ---------- */
 
 async function loadCard(entry){
-  const out = Object.assign({}, entry, { avatar: entry.avatar || "", description: entry.summary || "" });
+  const out = Object.assign({}, entry, { avatar: entry.avatar || "", description: entry.description || "" });
   try{
     const res = await fetch(REPO_RAW + entry.file, {cache: "no-store"});
     if(!res.ok) throw new Error("HTTP " + res.status);
