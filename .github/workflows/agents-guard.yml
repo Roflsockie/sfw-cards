@@ -23,7 +23,7 @@ jobs:
           else
             echo "## Внимание: AGENTS.md изменён" >> "$GITHUB_STEP_SUMMARY"
             echo "" >> "$GITHUB_STEP_SUMMARY"
-            echo "Правила менять нельзя. Свои ошибки агент пишет в LESSONS.md, коротко: ошибка, как правильно." >> "$GITHUB_STEP_SUMMARY"
+            echo "Правила менять нельзя. Свои ошибки агент пишет в ответе." >> "$GITHUB_STEP_SUMMARY"
             echo "Все остальные файлы сохранены, вернул только AGENTS.md." >> "$GITHUB_STEP_SUMMARY"
             echo "changed=1" >> "$GITHUB_ENV"
           fi

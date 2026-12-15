@@ -3,8 +3,6 @@
 Карточки персонажей (SFW) в формате **urv-char v2** (JSON). Это только карточки: лор, характер, речь.
 В этих карточках `{{user}}` — просто пользователь, без имён и титулов.
 
-Карточек пока нет. Каталог уже готов и показывает пустое состояние.
-
 ## Каталог
 
 - **Живая страница:** https://roflsockie.github.io/sfw-cards/ — поиск по имени и описанию, фильтр по категориям.
@@ -25,37 +23,30 @@ GitHub Pages, ветка `main`, папка `/` (корень):
 sfw-cards/
   index.html          — каталог для GitHub Pages
   README.md           — эта страница
-  NOTES.md            — правила правок карточек
+  AGENTS.md           — правила исполнителя
+  docs/
+    SBORKA-KARTY.md   — главный документ сборки карточки
+    ISTOCHNIKI.md     — рабочие сайты-источники по франшизам
+  tools/              — assemble.py, check_cards.py, check_quality.py, sync_index.py, make_blank.py
   cards/              — сами карточки (.json, формат urv-char v2)
     .gitkeep          — держит пустую папку в репозитории
 ```
 
 ## Как добавить карточку
 
-1. Собери карточку в формате `urv-char` v2 и сохрани её как `cards/Имя_Profile.json`.
-   Поля: `type`, `version` и объект `data` (`name`, `avatar`, `description`, `systemPrompt`,
-   `systemNoteDesc`, `profile`, `firstMessage`, `reminderMessage`, `lorebook`).
-2. Проверь формат речи: он должен быть только в `reminderMessage`. Строка формата — в [NOTES.md](NOTES.md).
-3. Открой `index.html` и допиши в массив `SFW_CARDS` один объект:
+Полный порядок — в [docs/SBORKA-KARTY.md](docs/SBORKA-KARTY.md). Источники — в [docs/ISTOCHNIKI.md](docs/ISTOCHNIKI.md).
 
-```js
-{
-  name: "Имя",
-  nameEn: "Name",
-  category: "Anime",        // Anime, Video Game, Manga
-  tags: ["тег", "тег"],
-  file: "Имя_Profile.json",
-  avatar: "https://…"       // необязательно: иначе берётся avatar из карточки
-}
-```
-
-4. Сохрани, закоммить и запушь в `main`. Страница обновится сама.
+1. Получи от Ogi ссылку на аватар.
+2. `python3 tools/make_blank.py <Имя> --avatar <url>` — создаст `cards/<Имя>_Profile.json`.
+3. Добавь объект в массив `SFW_CARDS` в `index.html` (`name`, `nameEn`, `category`, `tags`, `file`, `avatar`).
+4. Собирай карточку по шагам из `docs/SBORKA-KARTY.md` через `tools/assemble.py`.
+5. После каждого шага: `python3 tools/check_cards.py` и `python3 tools/check_quality.py cards/<Имя>_Profile.json`.
+6. Шаг каталога: `python3 tools/sync_index.py`.
 
 ### Категории
 
 `All`, `Anime`, `Video Game`, `Manga`. Порядок кнопок: `All`, `Anime`, `Video Game`, `Manga`.
 Категория карточки хранится в поле `category` у объекта в `SFW_CARDS` и равна ровно одному из: `Anime`, `Video Game`, `Manga`.
-Фильтр `All` выбран по умолчанию.
 
 ### Откуда берётся описание
 
@@ -69,12 +60,12 @@ sfw-cards/
 
 Формат: *действия* курсивом, речь — через тире «...». Мысль — всегда одной строкой: ```он смотрит, пусть смотрит``` — бэктики вплотную к тексту, переносов внутри нет. Каомодзи — на новой строке.
 
-В `systemPrompt` этой строки быть не должно: правила задвоятся. Подробнее — [NOTES.md](NOTES.md).
+В `systemPrompt` этой строки быть не должно: правила задвоятся. Подробнее — [docs/SBORKA-KARTY.md](docs/SBORKA-KARTY.md).
 
 ## Карточки
 
 | Персонаж | Файл | Импорт |
 |---|---|---|
-| — | — | — |
+| Руше Лувис | Roushe_Luvis_Profile.json | готовая |
 
-Список пуст. Добавь строку, когда появится первая карточка.
+Список обновляется по мере появления карточек.
