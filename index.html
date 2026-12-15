@@ -259,6 +259,25 @@ function match(item, term){
     .join(" ").toLowerCase().includes(term);
 }
 
+async function downloadCard(e, file){
+  if(e) e.preventDefault();
+  try {
+    const res = await fetch(REPO_RAW + file);
+    if(!res.ok) throw new Error("HTTP " + res.status);
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = file;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  } catch (err) {
+    window.open(REPO_RAW + file, "_blank", "noopener");
+  }
+}
+
 function tile(item){
   const cover = item.avatar
     ? `<img class="cover" src="${esc(item.avatar)}" alt="${esc(item.name)}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'cover blank',textContent:'${esc((item.name || "?").trim().charAt(0))}'}))">`
@@ -271,7 +290,7 @@ function tile(item){
       <p class="desc">${esc(item.description || "Описание пока не добавлено.")}</p>
       <div class="tags">${(item.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
       <div class="links">
-        <a class="btn" href="${REPO_RAW}${encodeURIComponent(item.file)}" target="_blank" rel="noopener">Импорт карточки</a>
+        <a class="btn" href="${REPO_RAW}${encodeURIComponent(item.file)}" onclick="downloadCard(event, '${esc(item.file)}')" target="_blank" rel="noopener">Импорт карточки</a>
         <a class="btn ghost" href="${REPO_BASE}${encodeURIComponent(item.file)}" target="_blank" rel="noopener">Исходник</a>
       </div>
     </article>`;
