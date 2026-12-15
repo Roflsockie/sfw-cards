@@ -94,10 +94,10 @@ def normalize_heading(text):
 
 def extract_infobox(html_text):
     labels = re.findall(
-        r'class="[^\"]*pi-data-label[^\"]*"[^>]*>(.*?)</[^>]+>',
+        r'class="[^"]*pi-data-label[^"]*"[^>]*>(.*?)</[^>]+>',
         html_text, re.S)
     values = re.findall(
-        r'class="[^\"]*pi-data-value[^\"]*"[^>]*>(.*?)</[^>]+>',
+        r'class="[^"]*pi-data-value[^"]*"[^>]*>(.*?)</[^>]+>',
         html_text, re.S)
     fields = []
     for label, value in zip(labels, values):
