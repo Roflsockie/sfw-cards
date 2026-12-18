@@ -11,3 +11,5 @@
 ```bash
 python3 tools/fandomscrap/fandomscrap.py --wiki https://kobayashi-san.fandom.com/ru --title "Канна Камуи" --out-dir <dir>
 ```
+
+`card_facts.py` удалён 18.12.2026 по решению Ogi: отчёт покрытия на практике бесполезен, скрипт проверяли на Канне; заново не добавлять.
