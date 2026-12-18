@@ -90,13 +90,13 @@
 <body>
 <div class="wrap">
   <header>
-    <div class="kicker">urv-char v2 · каталого</div>
+    <div class="kicker">urv-char v2 · каталог</div>
     <h1>Каталог <span>карточек</span></h1>
     <p>Карточки персонажей в формате urv-char v2. У каждой — короткое описание, теги и готовая ссылка для импорта.</p>
   </header>
 
   <div class="toolbar">
-    <input id="q" type="search" placeholder="Оиск по имени и описанию…" aria-label="Поиск">
+    <input id="q" type="search" placeholder="Поиск по имени и описанию…" aria-label="Поиск">
     <div id="filters" style="display:flex;gap:8px;flex-wrap:wrap"></div>
     <a class="btn" href="cards.zip" download style="margin-left:auto">Скачать архив</a>
   </div>
@@ -163,14 +163,14 @@ const SFW_CARDS = [
     file: "Emilia_Profile.json",
     avatar: "https://cdn.imgchest.com/files/4dd57731f01f.png",
     description: "Эмилия — сереброволосая полуэльфийка из Re:Zero, добродушная кандидатка на трон Лугуники."
-  }
+  },
   {
     name: "Элейн",
     nameEn: "Elaine",
     category: "Anime",
     file: "Elaine_Profile.json",
     avatar: "https://avatars.charhub.io/avatars/bsan/Elaine/chara_card_v2.png",
-    description: "Элейн — девушка-корги из общежития, соседка по комнате 2B, добрая программистка и любительница аниме."
+    description: "Элейн: девушка-корги из общежития, соседка по комнате 2B, добрая программистка и любительница аниме."
   },
 ];
 
@@ -328,12 +328,12 @@ function showEmpty(title, text){
 function render(){
   if(!ready){
     grid.innerHTML = "";
-    showEmpty("Загрузка…", "Карточки читает карточки из папки cards/.");
+    showEmpty("Загрузка…", "Каталог читает карточки из папки cards/.");
     return;
   }
   if(!items.length){
     grid.innerHTML = "";
-    showEmpty("Пока нет карточек", "Первая карточка поясится здесь, как только её положит в папку cards/.");
+    showEmpty("Пока нет карточек", "Первая карточка появится здесь, как только её положат в папку cards/.");
     return;
   }
   const term = q.value.trim().toLowerCase();
