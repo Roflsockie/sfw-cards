@@ -13,3 +13,7 @@
 - Кловер (Clover) — https://chub.ai/characters/raingazer/clover-7001c51af2df
 - Кэлир (Caelyr) — https://chub.ai/characters/fouka/Caelyr
 - Десса (Dessa) — https://chub.ai/characters/gigamax/dessa-3366bd6b
+- Жозефина (Josephine) — https://chub.ai/characters/Alpacalotta/josephine-87e86c62
+- Мао (Mao) — https://chub.ai/characters/REDingo/military-grade-maid-f7eaeece
+- Карла (Karla) — https://chub.ai/characters/SpoonfulOfSlop/karla-your-maid-who-doesn-t-understand-love-2110d5e95ea9
+- Моко (Moco) — https://chub.ai/characters/Meidomasuta/bakadere-maid-ed1e8299
